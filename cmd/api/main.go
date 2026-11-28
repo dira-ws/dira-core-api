@@ -28,6 +28,7 @@ import (
 	"github.com/redis/go-redis/v9"
 
 	"github.com/kgtech-org/dira-core-api/api"
+	"github.com/kgtech-org/dira-core-api/internal/appaccess"
 	"github.com/kgtech-org/dira-core-api/internal/appconfig"
 	"github.com/kgtech-org/dira-core-api/internal/auditlog"
 	"github.com/kgtech-org/dira-core-api/internal/callback"
@@ -822,6 +823,13 @@ func run(logger *slog.Logger) error {
 		lexiconH := chatlexicon.NewHandler(lexiconSvc)
 		lexiconH.Mount(r, authMW)
 		lexiconH.MountService(r, middleware.Service(cfg.ServiceToken))
+		// LES CODES D'ACCÈS AUX APPS DE TEST (`dira.llc/apps`) : un code par
+		// groupe de testeurs, et le compte de ce qu'il a téléchargé. La console
+		// les gère ; le SITE les lit avec un secret à lui, jamais celui des
+		// verticales. Voir `internal/appaccess`.
+		appAccessH := appaccess.NewHandler(appaccess.NewService(appaccess.NewRepository(mongo), auditRec))
+		appAccessH.Mount(r, authMW)
+		appAccessH.MountSite(r, middleware.Service(cfg.AppsAccessToken))
 		// L'ENVOI DE FICHIERS, pour tout rôle connecté : avatar, véhicule,
 		// document de conformité, et les objets des verticales (plat, point de
 		// vente, enseigne, vidéo de feed, bannière). Une porte, une règle.

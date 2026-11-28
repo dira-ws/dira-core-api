@@ -38,6 +38,14 @@ type Config struct {
 	// vaut moins que pas de porte : n'importe qui pourrait débiter le
 	// portefeuille de n'importe qui.
 	ServiceToken string
+	// AppsAccessToken authentifie le SITE (`dira.llc/apps`) quand il lit les
+	// codes d'accès aux apps de test et déclare un téléchargement.
+	//
+	// ⚠️ DISTINCT de ServiceToken : le site est l'hôte public. Un secret volé
+	// chez lui ne doit ouvrir que ses deux routes, jamais les portefeuilles.
+	// VIDE = ces routes FERMÉES (la page des apps retombe alors sur son code
+	// unique de secours, voir dira-web).
+	AppsAccessToken string
 
 	// FoodBaseURL est l'adresse de la VERTICALE livraison, pour les rappels
 	// que le socle lui doit — un paiement de commande abouti, notamment.
@@ -147,6 +155,7 @@ func Load() (*Config, error) {
 		MockPaymentSecret:     core.Env("MOCK_PAYMENT_SECRET", "mock-secret"),
 		MockPayoutSecret:      core.Env("MOCK_PAYOUT_SECRET", "mock-payout-secret"),
 		ServiceToken:          core.Env("CORE_SERVICE_TOKEN", ""),
+		AppsAccessToken:       core.Env("CORE_APPS_ACCESS_TOKEN", ""),
 		// APP_LINK_BASE : la base des liens profonds que portent les QR —
 		// aujourd'hui celui de la remise du matériel.
 		//

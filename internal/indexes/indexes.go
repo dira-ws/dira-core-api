@@ -44,6 +44,15 @@ var applicationIndexes = []db.Index{
 		Unique:        true,
 		PartialFilter: bson.D{{Key: "email", Value: bson.D{{Key: "$gt", Value: ""}}}},
 	},
+	// --- LES CODES D'ACCÈS AUX APPS DE TEST (internal/appaccess) ---
+	//
+	// ⚠️ LE CODE EST UNIQUE POUR TOUJOURS, révoqués compris : redonner un code
+	// révoqué à un autre groupe rouvrirait la page à l'ancien. C'est aussi ce
+	// qui permet de TIRER un code en réessayant sur collision.
+	{Collection: "app_access_codes", Keys: db.K("code", 1), Unique: true},
+	// Les chiffres de la console se lisent par période, puis par code.
+	{Collection: "app_downloads", Keys: db.K("at", -1)},
+	{Collection: "app_downloads", Keys: db.K("code_id", 1, "at", -1)},
 	// --- LES CODES PROMO (internal/promocode) ---
 	//
 	// ⚠️ LE CODE EST UNIQUE SUR TOUTE LA PLATEFORME, et c'est cet index qui le

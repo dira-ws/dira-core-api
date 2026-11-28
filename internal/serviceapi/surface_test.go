@@ -71,6 +71,14 @@ var declaredSurface = []string{
 	// ⚠️ ET DERRIÈRE LE JETON DE SERVICE, là où `/app/config` est publique :
 	// le registre brut porte les règles de TOUS les pays, et une application
 	// n'a pas à savoir ce qui est coupé ailleurs.
+	// LES CODES D'ACCÈS AUX APPS DE TEST, pour le SITE et non pour une
+	// verticale : lire les codes actifs, déclarer un téléchargement.
+	//
+	// ⚠️ GARDÉES PAR UN SECRET À PART (`CORE_APPS_ACCESS_TOKEN`), pas par le
+	// jeton de service : le site est l'hôte public, et son secret n'ouvre que
+	// ces deux routes. Voir `internal/appaccess`.
+	"/internal/app-access/codes",
+	"/internal/app-access/downloads",
 	"/internal/app-config",
 	"/internal/audit",
 	"/internal/backoffice/payments",
