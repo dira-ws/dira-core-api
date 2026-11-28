@@ -778,3 +778,13 @@ other = "Only a business wallet can be provisioned from a proof of payment"
 
 [errors.provision_already_recorded]
 other = "This reference has already provisioned this wallet — check it before entering it again"
+
+# THE TEST-APPS ACCESS CODES (internal/appaccess).
+[errors.app_code_taken]
+other = "This code is already given to a group, or was given to a revoked one: pick another, or leave the field empty to draw one"
+
+[errors.app_code_invalid]
+other = "An access code has 6 to 40 characters: lowercase letters, digits and dashes, so it can be read out over the phone"
+
+[errors.app_code_not_found]
+other = "No access code has this id"

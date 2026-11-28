@@ -895,3 +895,14 @@ other = "Seul le portefeuille d'une entreprise s'approvisionne sur pièce"
 
 [errors.provision_already_recorded]
 other = "Cette pièce a déjà approvisionné ce portefeuille — vérifiez la référence avant de la saisir à nouveau"
+
+# LES CODES D'ACCÈS AUX APPS DE TEST (internal/appaccess). Ces phrases
+# s'adressent à l'opérateur de la console, qui crée un code pour un groupe.
+[errors.app_code_taken]
+other = "Ce code est déjà donné à un groupe, ou l'a été à un groupe révoqué : choisissez-en un autre, ou laissez le champ vide pour en tirer un"
+
+[errors.app_code_invalid]
+other = "Un code d'accès compte de 6 à 40 signes : lettres minuscules, chiffres et tirets, pour se dicter au téléphone"
+
+[errors.app_code_not_found]
+other = "Aucun code d'accès ne porte cet identifiant"

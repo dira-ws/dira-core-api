@@ -1244,6 +1244,61 @@ paths:
       summary: Buy tokens
       responses:
         "201": {description: Payment started}
+  /admin/app-access/codes:
+    get:
+      tags: [admin]
+      summary: Test-apps access codes, with their downloads
+      description: >
+        Les codes qui ouvrent la page des applications de test
+        (`dira.llc/apps`) : UN CODE PAR GROUPE de testeurs, révoqués compris,
+        les plus récents d'abord. `downloads`, `testers` (navigateurs
+        distincts) et `last_download_at` comptent depuis la création du code.
+        Rôle `admin`, portée `core`.
+      responses:
+        "200": {description: "`{codes: [{id, label, code, note, active, created_at, created_by, revoked_at, downloads, testers, last_download_at}], truncated}`"}
+    post:
+      tags: [admin]
+      summary: Give an access code to a group
+      description: >
+        `{label, code?, note?}`. `code` VIDE = le serveur en tire un
+        (`dira-` + 8 signes sans 0/o/1/l/i). Saisi, il est mis en minuscules
+        et doit compter 6 à 40 lettres, chiffres ou tirets
+        (`422 app_code_invalid`). ⚠️ Un code est unique POUR TOUJOURS,
+        révoqués compris (`409 app_code_taken`) : le redonner rouvrirait la
+        page à l'ancien groupe.
+      responses:
+        "201": {description: The new code}
+        "409": {description: "`app_code_taken`"}
+        "422": {description: "`app_code_invalid` or `validation_failed`"}
+  /admin/app-access/codes/{id}/revoke:
+    post:
+      tags: [admin]
+      summary: Revoke an access code
+      description: >
+        Ferme la page à CE groupe seulement : ses navigateurs perdent l'accès
+        à leur prochaine visite, les autres codes ne bougent pas. Rejouer ne
+        déplace pas la date.
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses:
+        "200": {description: The revoked code}
+        "404": {description: "`app_code_not_found`"}
+  /admin/app-access/downloads:
+    get:
+      tags: [admin]
+      summary: Test-apps downloads over a period
+      description: >
+        Les `days` derniers jours UTC (1–365, défaut 30), aujourd'hui compris.
+        `android` compte les APK servis ; `ios` compte les OUVERTURES du lien
+        TestFlight depuis la page — pas des installations, qui se passent chez
+        Apple. Rend `total`, `android`, `ios`, `testers`, et le détail par code
+        (`codes[]`, avec `apps` par application ; les codes actifs y figurent
+        même à zéro), par application (`apps[]`, avec `versions[]` des APK),
+        par jour (`daily[]`, zéros compris) et les 20 derniers (`recent[]`).
+        `truncated` vaut `true` si le plafond de lecture est atteint.
+      parameters: [{name: days, in: query, schema: {type: integer, minimum: 1, maximum: 365, default: 30}}]
+      responses:
+        "200": {description: Download statistics}
+        "422": {description: "`days` out of range"}
   /admin/fleets:
     get:
       tags: [admin, fleet]
